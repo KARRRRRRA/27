@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=a9436d5b-c602-4cbb-9b8b-af7f6c7191cd
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новогодняя программа 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #110509;
+      --bg-deep: #1b070e;
+      --burgundy: #800020;
+      --burgundy-dark: #5C1123;
+      --burgundy-light: #A63A50;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.35);
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      --cream: #FFF8F0;
+      --cream-muted: rgba(255, 248, 240, 0.72);
+      --green: #1B3A2F;
+      --green-light: #2a5948;
+      --glass: rgba(92, 17, 35, 0.42);
+      --glass-strong: rgba(34, 8, 16, 0.78);
+      --radius: 18px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(128, 0, 32, 0.45), transparent 55%),
+        radial-gradient(ellipse at 85% 15%, rgba(27, 58, 47, 0.38), transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(92, 17, 35, 0.4), transparent 60%),
+        var(--bg-dark);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Фоновые эффекты: боке и снежинки */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.22;
+      animation: floatBokeh 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBokeh {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -40px) scale(1.18); }
+    }
+
+    /* Новогодняя гирлянда сверху */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .bulb {
+      width: 9px;
+      height: 13px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 2px;
+      background: var(--gold);
+      box-shadow: 0 0 10px 2px var(--gold);
+      animation: twinkle 2.4s infinite ease-in-out alternate;
+    }
+    .bulb:nth-child(3n) {
+      background: #ff6b81;
+      box-shadow: 0 0 10px 2px #ff6b81;
+      animation-delay: 0.7s;
+    }
+    .bulb:nth-child(3n+2) {
+      background: #4cd19b;
+      box-shadow: 0 0 10px 2px #4cd19b;
+      animation-delay: 1.4s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Контейнер */
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 110px;
+    }
+
+    /* Шапка / Hero */
+    .hero {
+      text-align: center;
+      padding: 36px 22px 30px;
+      background: linear-gradient(155deg, rgba(128, 0, 32, 0.58), rgba(27, 7, 14, 0.72));
+      border: 1px solid var(--gold-soft);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 248, 240, 0.14);
+      backdrop-filter: blur(14px);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .year-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: var(--cream);
+      text-shadow: 0 0 28px rgba(212, 175, 55, 0.28);
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      color: var(--cream-muted);
+      font-size: 0.98rem;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    /* Таймер */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .cd-box {
+      min-width: 78px;
+      padding: 12px 14px;
+      background: rgba(17, 5, 9, 0.62);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.12);
+    }
+
+    .cd-val {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cream-muted);
+      margin-top: 4px;
+    }
+
+    /* Кнопки */
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--gold-soft);
+      background: rgba(92, 17, 35, 0.72);
+      color: var(--cream);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37, #b88b1e);
+      color: #1a070d;
+      border-color: #f3d778;
+      font-weight: 600;
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, var(--green-light), var(--green));
+      border-color: rgba(76, 209, 155, 0.4);
+    }
+
+    .btn-danger {
+      background: rgba(145, 22, 42, 0.78);
+      border-color: rgba(255, 107, 129, 0.45);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    /* QR-код сайта в углу шапки */
+    .hero-qr {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      width: 120px;
+    }
+
+    .hero-qr svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 0 0 1px var(--gold), 0 0 18px var(--gold-glow);
+    }
+
+    .hero-qr figcaption {
+      margin-top: 8px;
+      font-size: 0.74rem;
+      line-height: 1.3;
+      color: var(--cream-muted);
+    }
+
+    /* Рядом с кнопками места уже нет — QR-код встаёт под ними */
+    @media (max-width: 820px) {
+      .hero-qr {
+        position: static;
+        margin: 24px auto 0;
+      }
+    }
+
+    /* Статус пользователя в шапке */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 10px 16px;
+      background: var(--glass);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      font-size: 0.88rem;
+    }
+
+    .status-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-avatar {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .status-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* Навигация по разделам */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--glass);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--cream-muted);
+      padding: 11px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      backdrop-filter: blur(10px);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+      color: var(--cream);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.22);
+    }
+
+    .section { display: none; animation: fadeIn 0.35s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--gold);
+    }
+
+    /* Стеклянные карточки */
+    .card {
+      background: var(--glass);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: var(--radius);
+      padding: 18px;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Расписание */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sched-item {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      background: var(--glass);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+    }
+
+    .sched-item.is-now {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(166, 58, 80, 0.52), rgba(27, 58, 47, 0.55));
+      box-shadow: 0 0 26px rgba(212, 175, 55, 0.26);
+    }
+
+    .sched-time {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      border-right: 1px solid var(--gold-soft);
+      padding-right: 14px;
+    }
+
+    .sched-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sched-desc {
+      color: var(--cream-muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-now {
+      background: var(--gold);
+      color: #1b070e;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+
+    .badge-soon {
+      background: var(--green-light);
+      color: var(--cream);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .admin-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Рейтинг */
+    .leaderboard {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 44px 48px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: var(--glass);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(12px);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    .lb-row.rank-1 {
+      border-color: #FFD700;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.32), rgba(92, 17, 35, 0.65));
+      box-shadow: 0 0 24px rgba(255, 215, 0, 0.22);
+    }
+    .lb-row.rank-2 {
+      border-color: #C0C0C0;
+      background: linear-gradient(135deg, rgba(192, 192, 192, 0.22), rgba(92, 17, 35, 0.58));
+    }
+    .lb-row.rank-3 {
+      border-color: #CD7F32;
+      background: linear-gradient(135deg, rgba(205, 127, 50, 0.24), rgba(92, 17, 35, 0.58));
+    }
+
+    .lb-row.is-me {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+    }
+
+    .lb-rank {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--gold);
+    }
+
+    .lb-avatar {
+      font-size: 1.9rem;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .lb-name {
+      font-weight: 600;
+      font-size: 1rem;
+      word-break: break-word;
+    }
+
+    .lb-points {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .lb-admin-row {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    /* Подарки */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .gift-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--glass);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .gift-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .gift-card.sold-out {
+      opacity: 0.58;
+      filter: grayscale(0.45);
+    }
+
+    .gift-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gift-emoji {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .gift-secret-tag {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(17, 5, 9, 0.65);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .gift-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--cream);
+    }
+
+    .gift-desc {
+      font-size: 0.86rem;
+      color: var(--cream-muted);
+      flex-grow: 1;
+    }
+
+    .gift-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 10px;
+    }
+
+    .gift-price {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Таблица заказов и истории */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+    }
+
+    th {
+      color: var(--gold);
+      font-weight: 600;
+      background: rgba(17, 5, 9, 0.45);
+    }
+
+    /* Формы и модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 2, 5, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(160deg, #420c1b, #1b070e);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      color: var(--gold);
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--cream-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(17, 5, 9, 0.65);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field input:focus, .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .avatar-opt {
+      font-size: 1.5rem;
+      padding: 8px 0;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: rgba(17, 5, 9, 0.5);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .avatar-opt.selected {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.22);
+      transform: scale(1.08);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Плавающий музыкальный плеер */
+    .music-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(212, 175, 55, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .music-fab:hover { transform: scale(1.08); }
+
+    .music-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 86px;
+      width: min(340px, calc(100vw - 36px));
+      z-index: 40;
+      background: var(--glass-strong);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+
+    .music-drawer.open { display: block; animation: fadeIn 0.25s ease; }
+
+    .player-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .player-cover {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--burgundy-light), var(--green));
+      border: 1px solid var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .player-info {
+      overflow: hidden;
+    }
+
+    .player-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-artist {
+      font-size: 0.78rem;
+      color: var(--cream-muted);
+    }
+
+    .player-status {
+      font-size: 0.74rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .player-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .player-vol {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--cream-muted);
+      margin-bottom: 10px;
+    }
+
+    .player-vol input { flex: 1; accent-color: var(--gold); }
+
+    .playlist {
+      max-height: 155px;
+      overflow-y: auto;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pl-item {
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--cream-muted);
+    }
+
+    .pl-item:hover, .pl-item.active {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--cream);
+    }
+
+    /* Уведомления (Toast) */
+    .toast-wrap {
+      position: fixed;
+      top: 28px;
+      right: 16px;
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(340px, calc(100vw - 32px));
+    }
+
+    .toast {
+      background: linear-gradient(135deg, rgba(92, 17, 35, 0.96), rgba(27, 7, 14, 0.96));
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .toast.error { border-color: #ff6b81; }
+    .toast.success { border-color: #4cd19b; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--cream-muted);
+      padding: 28px 16px;
+      font-size: 0.92rem;
+    }
+
+    /* Адаптив для телефонов */
+    @media (max-width: 680px) {
+      .sched-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .sched-time {
+        border-right: none;
+        border-bottom: 1px solid var(--gold-soft);
+        padding-right: 0;
+        padding-bottom: 6px;
+        text-align: left;
+      }
+      .lb-row {
+        grid-template-columns: 32px 38px 1fr auto;
+        padding: 12px;
+        gap: 8px;
+      }
+      .avatar-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Гирлянда -->
+  <div class="garland" id="garland"></div>
+
+  <!-- Боке -->
+  <div class="bokeh-layer">
+    <div class="bokeh" style="width:260px;height:260px;background:#D4AF37;top:8%;left:6%;"></div>
+    <div class="bokeh" style="width:320px;height:320px;background:#800020;top:40%;right:4%;animation-delay:-4s;"></div>
+    <div class="bokeh" style="width:240px;height:240px;background:#1B3A2F;bottom:10%;left:20%;animation-delay:-8s;"></div>
+  </div>
+
+  <!-- Снежинки -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Toast уведомления -->
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <main class="app">
+    <!-- Первый экран -->
+    <header class="hero">
+      <div class="year-badge">2026 → 2027</div>
+      <h1>Новогодняя программа 2027</h1>
+      <p class="hero-sub">Праздничное расписание, живой рейтинг участников, конкурсные баллы и магазин секретных подарков</p>
+
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><div class="cd-val" id="cd-days">00</div><div class="cd-label">Дней</div></div>
+        <div class="cd-box"><div class="cd-val" id="cd-hours">00</div><div class="cd-label">Часов</div></div>
+        <div class="cd-box"><div class="cd-val" id="cd-mins">00</div><div class="cd-label">Минут</div></div>
+        <div class="cd-box"><div class="cd-val" id="cd-secs">00</div><div class="cd-label">Секунд</div></div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-gold" id="btn-login-user">✨ Войти как участник</button>
+        <button class="btn" id="btn-login-admin">🔐 Режим организатора</button>
+      </div>
+
+      <!-- QR-код ведёт на https://melodic-raindrop-11a031.netlify.app/ — при смене адреса сайта его нужно пересоздать -->
+      <figure class="hero-qr">
+        <svg viewBox="0 0 37 37" role="img" aria-label="QR-код со ссылкой на этот сайт" shape-rendering="crispEdges">
+          <rect width="37" height="37" fill="#FFF8F0" />
+          <path fill="#1b070e" d="M4 4h7v1h-7zM14 4h1v1h-1zM16 4h2v1h-2zM20 4h5v1h-5zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM16 6h1v1h-1zM18 6h3v1h-3zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h3v1h-3zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM20 8h1v1h-1zM23 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM15 9h5v1h-5zM22 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM13 11h3v1h-3zM19 11h2v1h-2zM22 11h1v1h-1zM24 11h1v1h-1zM4 12h5v1h-5zM10 12h4v1h-4zM15 12h1v1h-1zM17 12h6v1h-6zM25 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM4 13h3v1h-3zM8 13h1v1h-1zM11 13h2v1h-2zM14 13h1v1h-1zM16 13h3v1h-3zM20 13h9v1h-9zM32 13h1v1h-1zM5 14h1v1h-1zM8 14h3v1h-3zM12 14h1v1h-1zM14 14h1v1h-1zM19 14h2v1h-2zM27 14h1v1h-1zM4 15h1v1h-1zM7 15h3v1h-3zM11 15h2v1h-2zM16 15h1v1h-1zM18 15h3v1h-3zM23 15h3v1h-3zM27 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM4 16h3v1h-3zM8 16h1v1h-1zM10 16h5v1h-5zM16 16h2v1h-2zM19 16h1v1h-1zM21 16h3v1h-3zM29 16h2v1h-2zM5 17h2v1h-2zM8 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h6v1h-6zM32 17h1v1h-1zM4 18h2v1h-2zM7 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h5v1h-5zM22 18h1v1h-1zM24 18h3v1h-3zM28 18h3v1h-3zM5 19h5v1h-5zM14 19h2v1h-2zM20 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM10 20h1v1h-1zM14 20h2v1h-2zM17 20h2v1h-2zM21 20h3v1h-3zM29 20h2v1h-2zM4 21h1v1h-1zM6 21h3v1h-3zM16 21h1v1h-1zM20 21h1v1h-1zM23 21h6v1h-6zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h3v1h-3zM10 22h4v1h-4zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h3v1h-3zM11 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM26 23h3v1h-3zM31 23h1v1h-1zM4 24h1v1h-1zM7 24h2v1h-2zM10 24h2v1h-2zM13 24h1v1h-1zM16 24h3v1h-3zM21 24h1v1h-1zM24 24h5v1h-5zM30 24h3v1h-3zM12 25h1v1h-1zM18 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM12 26h2v1h-2zM15 26h2v1h-2zM19 26h2v1h-2zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h2v1h-2zM19 27h1v1h-1zM23 27h2v1h-2zM28 27h1v1h-1zM31 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h9v1h-9zM24 28h5v1h-5zM30 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h2v1h-2zM16 29h1v1h-1zM18 29h1v1h-1zM24 29h2v1h-2zM29 29h4v1h-4zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h3v1h-3zM19 30h2v1h-2zM22 30h1v1h-1zM25 30h7v1h-7zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h2v1h-2zM22 31h3v1h-3zM26 31h4v1h-4zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h6v1h-6zM19 32h5v1h-5zM27 32h1v1h-1zM30 32h1v1h-1z" />
+        </svg>
+        <figcaption>Наведите камеру</figcaption>
+      </figure>
+    </header>
+
+    <!-- Полоса статуса -->
+    <div class="status-strip" id="status-strip">
+      <div class="status-user" id="status-user">
+        <span>Гость · Войдите как участник, чтобы копить баллы и открывать подарки</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="status-pill" id="admin-pill" style="display:none;">👑 Организатор</span>
+        <button class="btn btn-sm" id="btn-refresh">🔄 Обновить</button>
+        <button class="btn btn-sm btn-danger" id="btn-logout-admin" style="display:none;">Выйти из админки</button>
+      </div>
+    </div>
+
+    <!-- Навигация -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="schedule">🗓 Расписание</button>
+      <button class="tab-btn" data-tab="leaderboard">🏆 Рейтинг</button>
+      <button class="tab-btn" data-tab="gifts">🤫 Секретный магазин</button>
+    </nav>
+
+    <!-- Раздел: Расписание -->
+    <section class="section active" id="tab-schedule">
+      <div class="section-header">
+        <h2>Расписание активностей</h2>
+        <button class="btn btn-gold btn-sm admin-only" style="display:none;" id="btn-add-schedule">＋ Добавить активность</button>
+      </div>
+      <div class="schedule-list" id="schedule-list"></div>
+    </section>
+
+    <!-- Раздел: Рейтинг -->
+    <section class="section" id="tab-leaderboard">
+      <div class="section-header">
+        <h2>Рейтинг участников</h2>
+        <span style="font-size:0.84rem;color:var(--cream-muted);">Автообновление каждые 45 сек.</span>
+      </div>
+      <div class="leaderboard" id="leaderboard-list"></div>
+
+      <h3 style="margin-top:28px;color:var(--gold);font-size:1.25rem;">История начислений</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Участник</th>
+              <th>Баллы</th>
+              <th>За что</th>
+              <th>Время</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Раздел: Секретный магазин -->
+    <section class="section" id="tab-gifts">
+      <div class="section-header">
+        <h2>Секретный магазин</h2>
+        <button class="btn btn-gold btn-sm admin-only" style="display:none;" id="btn-add-gift">＋ Добавить подарок</button>
+      </div>
+      <div class="gifts-grid" id="gifts-grid"></div>
+
+      <div id="orders-block" style="margin-top:28px;">
+        <h3 style="color:var(--gold);font-size:1.25rem;" id="orders-title">Мои покупки</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Кто</th>
+                <th>Подарок</th>
+                <th>Цена</th>
+                <th>Когда</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Плавающая кнопка и панель музыкального плеера -->
+  <button class="music-fab" id="music-fab" title="Новогодний плейлист">🎵</button>
+  <div class="music-drawer" id="music-drawer">
+    <div class="player-top">
+      <div class="player-cover" id="player-cover">🎄</div>
+      <div class="player-info">
+        <div class="player-title" id="player-title">Выберите трек</div>
+        <div class="player-artist" id="player-artist">Праздничный плейлист</div>
+        <div class="player-status" id="player-status"></div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button class="btn btn-sm" id="btn-prev">⏮</button>
+      <button class="btn btn-gold btn-sm" id="btn-play" style="min-width:74px;">▶ Play</button>
+      <button class="btn btn-sm" id="btn-next">⏭</button>
+    </div>
+    <div class="player-vol">
+      <span>🔊</span>
+      <input type="range" id="vol-slider" min="0" max="1" step="0.05" value="0.6" />
+    </div>
+    <div class="playlist" id="playlist"></div>
+    <audio id="bg-audio" preload="none"></audio>
+  </div>
+
+  <!-- Модальное окно: Вход участника -->
+  <div class="modal-backdrop" id="modal-user">
+    <div class="modal">
+      <h3>Вход участника</h3>
+      <div class="field">
+        <label>Ваше имя</label>
+        <input type="text" id="input-user-name" placeholder="Например, Анна" maxlength="32" />
+      </div>
+      <div class="field">
+        <label>Выберите аватар</label>
+        <div class="avatar-grid" id="avatar-grid"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" data-close="modal-user">Отмена</button>
+        <button class="btn btn-gold" id="btn-submit-user">Войти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Пин-код организатора -->
+  <div class="modal-backdrop" id="modal-admin">
+    <div class="modal">
+      <h3>Режим организатора</h3>
+      <div class="field">
+        <label>Пин-код из листа «Settings»</label>
+        <input type="password" id="input-admin-pin" placeholder="Введите пин-код" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn" data-close="modal-admin">Отмена</button>
+        <button class="btn btn-gold" id="btn-submit-admin">Войти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Редактирование активности -->
+  <div class="modal-backdrop" id="modal-schedule">
+    <div class="modal">
+      <h3 id="modal-sched-title">Активность</h3>
+      <input type="hidden" id="sched-id" />
+      <div class="field">
+        <label>Время (формат ЧЧ:ММ)</label>
+        <input type="text" id="sched-time" placeholder="22:30" />
+      </div>
+      <div class="field">
+        <label>Название</label>
+        <input type="text" id="sched-title" placeholder="Новогодний квиз" />
+      </div>
+      <div class="field">
+        <label>Описание</label>
+        <textarea id="sched-desc" rows="3" placeholder="Короткое описание активности"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" data-close="modal-schedule">Отмена</button>
+        <button class="btn btn-gold" id="btn-save-schedule">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Начисление баллов -->
+  <div class="modal-backdrop" id="modal-points">
+    <div class="modal">
+      <h3>Баллы: <span id="pts-user-name"></span></h3>
+      <input type="hidden" id="pts-user-id" />
+      <div class="field">
+        <label>Количество баллов (отрицательное — списание)</label>
+        <input type="number" id="pts-delta" placeholder="Например, 50 или -20" />
+      </div>
+      <div class="field">
+        <label>За какой конкурс / причину (обязательно)</label>
+        <input type="text" id="pts-reason" placeholder="Например, Победа в караоке" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn" data-close="modal-points">Отмена</button>
+        <button class="btn btn-gold" id="btn-save-points">Применить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Редактирование подарка -->
+  <div class="modal-backdrop" id="modal-gift">
+    <div class="modal">
+      <h3 id="modal-gift-title">Подарок</h3>
+      <input type="hidden" id="gift-id" />
+      <div class="field">
+        <label>Название подарка</label>
+        <input type="text" id="gift-title" placeholder="Бутылка игристого" />
+      </div>
+      <div class="field">
+        <label>Цена в баллах</label>
+        <input type="number" id="gift-price" min="0" placeholder="100" />
+      </div>
+      <div class="field">
+        <label>Количество в наличии</label>
+        <input type="number" id="gift-qty" min="0" placeholder="3" />
+      </div>
+      <div class="field">
+        <label>Эмодзи-значок</label>
+        <input type="text" id="gift-emoji" placeholder="🎁" maxlength="4" />
+      </div>
+      <div class="field">
+        <label>Секретное описание (увидят после покупки)</label>
+        <textarea id="gift-desc" rows="3" placeholder="Забрать у ёлки после полуночи"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" data-close="modal-gift">Отмена</button>
+        <button class="btn btn-gold" id="btn-save-gift">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =====================================================================
+     *  URL ОПУБЛИКОВАННОГО ВЕБ-ПРИЛОЖЕНИЯ GOOGLE APPS SCRIPT
+     *  Все данные сайта хранятся в Google-таблице этого скрипта.
+     * =====================================================================
+     */
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyXb8sRl4ChIOtnQhUlfRNRb-XWjvRt6r_kmuFkE5C474xcH-lREf_7C9YHuAC5aOFvcA/exec';
+
+    const STORAGE_USER_KEY = 'ny2027_participant';
+    const STORAGE_ADMIN_KEY = 'ny2027_admin_pin';
+    const REFRESH_INTERVAL_MS = 45000;
+
+    const AVATARS = ['🎅', '🤶', '🦌', '☃️', '🎄', '🎁', '⭐', '🍾', '🥂', '❄️', '🦊', '🐻‍❄️', '👑', '🎭', '✨', '🕯️', '🔔', '🍪'];
+
+    /**
+     * Плейлист из 12 новогодних и рождественских хитов.
+     * Замените пустые строки audioUrl на ссылки к вашим MP3 или роялти-фри трекам.
+     */
+    const PLAYLIST = [
+      { title: 'All I Want for Christmas Is You', artist: 'Mariah Carey', cover: '🎄', audioUrl: '' },
+      { title: 'Last Christmas', artist: 'Wham!', cover: '💔', audioUrl: '' },
+      { title: 'Jingle Bell Rock', artist: 'Bobby Helms', cover: '🔔', audioUrl: '' },
+      { title: 'Let It Snow! Let It Snow! Let It Snow!', artist: 'Dean Martin', cover: '❄️', audioUrl: '' },
+      { title: 'Happy New Year', artist: 'ABBA', cover: '🥂', audioUrl: '' },
+      { title: 'It’s Beginning to Look a Lot Like Christmas', artist: 'Michael Bublé', cover: '✨', audioUrl: '' },
+      { title: 'Rockin’ Around the Christmas Tree', artist: 'Brenda Lee', cover: '🎅', audioUrl: '' },
+      { title: 'Feliz Navidad', artist: 'José Feliciano', cover: '🎁', audioUrl: '' },
+      { title: 'Santa Tell Me', artist: 'Ariana Grande', cover: '🎀', audioUrl: '' },
+      { title: 'Sleigh Ride', artist: 'The Ronettes', cover: '🛷', audioUrl: '' },
+      { title: 'Driving Home for Christmas', artist: 'Chris Rea', cover: '🚗', audioUrl: '' },
+      { title: 'В лесу родилась ёлочка (Jazz Remix)', artist: 'New Year Classic', cover: '⭐', audioUrl: '' }
+    ];
+
+    /* Глобальное состояние */
+    const state = {
+      user: JSON.parse(localStorage.getItem(STORAGE_USER_KEY) || 'null'),
+      adminPin: localStorage.getItem(STORAGE_ADMIN_KEY) || '',
+      isAdmin: false,
+      schedule: [],
+      participants: [],
+      history: [],
+      gifts: [],
+      orders: [],
+      selectedAvatar: AVATARS[0],
+      currentTrack: 0,
+      isPlaying: false
+    };
+
+    /* ================= УТИЛИТЫ ================= */
+    function toast(msg, type = 'info') {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function formatShortTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      return isNaN(d) ? String(iso) : d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    /* ================= API ================= */
+    async function fetchAllData(silent = false) {
+      try {
+        const params = new URLSearchParams({
+          action: 'getAll',
+          participantId: state.user ? state.user.id : '',
+          pin: state.adminPin || ''
+        });
+        const res = await fetch(`${API_URL}?${params.toString()}`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Ошибка загрузки');
+
+        state.isAdmin = Boolean(data.isAdmin);
+        state.schedule = data.schedule || [];
+        state.participants = data.participants || [];
+        state.history = data.history || [];
+        state.gifts = data.gifts || [];
+        state.orders = data.orders || [];
+
+        syncCurrentUserPoints();
+        renderAll();
+        if (!silent) toast('Данные обновлены', 'success');
+      } catch (err) {
+        if (!silent) toast('Ошибка связи: ' + err.message, 'error');
+      }
+    }
+
+    async function postAction(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, pin: payload.pin ?? state.adminPin })
+      });
+      return await res.json();
+    }
+
+    function syncCurrentUserPoints() {
+      if (!state.user) return;
+      const found = state.participants.find(p => String(p.id) === String(state.user.id));
+      if (found) {
+        state.user.points = found.points;
+        state.user.name = found.name;
+        state.user.avatar = found.avatar;
+        localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(state.user));
+      }
+    }
+
+    /* ================= РЕНДЕРИНГ ================= */
+    function renderAll() {
+      renderStatus();
+      renderSchedule();
+      renderLeaderboard();
+      renderGifts();
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.style.display = state.isAdmin ? 'inline-flex' : 'none';
+      });
+    }
+
+    function renderStatus() {
+      const box = document.getElementById('status-user');
+      if (state.user) {
+        box.innerHTML = `<span class="status-avatar">${escapeHtml(state.user.avatar)}</span>
+          <strong>${escapeHtml(state.user.name)}</strong>
+          <span class="status-pill">${Number(state.user.points) || 0} баллов</span>`;
+      } else {
+        box.innerHTML = `<span>Гость · Войдите как участник, чтобы копить баллы и открывать подарки</span>`;
+      }
+      document.getElementById('admin-pill').style.display = state.isAdmin ? 'inline-block' : 'none';
+      document.getElementById('btn-logout-admin').style.display = state.isAdmin ? 'inline-flex' : 'none';
+    }
+
+    function getMinutesOfDay(hhmm) {
+      const m = String(hhmm || '').match(/(\d{1,2}):(\d{2})/);
+      if (!m) return null;
+      return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    }
+
+    function renderSchedule() {
+      const list = document.getElementById('schedule-list');
+      if (!state.schedule.length) {
+        list.innerHTML = `<div class="empty-state">Расписание пока пусто</div>`;
+        return;
+      }
+
+      const now = new Date();
+      const curMin = now.getHours() * 60 + now.getMinutes();
+
+      list.innerHTML = state.schedule.map((ev, idx) => {
+        const startMin = getMinutesOfDay(ev.time);
+        let badge = '';
+        let isNow = false;
+        if (startMin !== null) {
+          const diff = startMin - curMin;
+          if (diff <= 0 && diff > -50) {
+            badge = `<span class="badge badge-now">идёт сейчас</span>`;
+            isNow = true;
+          } else if (diff > 0 && diff <= 60) {
+            badge = `<span class="badge badge-soon">скоро</span>`;
+          }
+        }
+
+        const adminBtns = state.isAdmin ? `
+          <div class="admin-controls">
+            <button class="btn btn-sm" onclick="moveSchedule(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button class="btn btn-sm" onclick="moveSchedule(${idx}, 1)" ${idx === state.schedule.length - 1 ? 'disabled' : ''}>↓</button>
+            <button class="btn btn-sm" onclick="editSchedule('${ev.id}')">✏️</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteSchedule('${ev.id}')">🗑</button>
+          </div>` : '';
+
+        return `
+          <div class="sched-item ${isNow ? 'is-now' : ''}">
+            <div class="sched-time">${escapeHtml(ev.time)}</div>
+            <div>
+              <div class="sched-title">${escapeHtml(ev.title)} ${badge}</div>
+              <div class="sched-desc">${escapeHtml(ev.description)}</div>
+            </div>
+            ${adminBtns}
+          </div>`;
+      }).join('');
+    }
+
+    function renderLeaderboard() {
+      const list = document.getElementById('leaderboard-list');
+      if (!state.participants.length) {
+        list.innerHTML = `<div class="empty-state">Пока нет участников. Станьте первым!</div>`;
+      } else {
+        list.innerHTML = state.participants.map((p, idx) => {
+          const rank = idx + 1;
+          const rankClass = rank <= 3 ? `rank-${rank}` : '';
+          const isMe = state.user && String(state.user.id) === String(p.id);
+          const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+
+          const adminRow = state.isAdmin ? `
+            <div class="lb-admin-row">
+              <button class="btn btn-sm btn-green" onclick="openPointsModal('${p.id}', '${escapeHtml(p.name)}')">± Начислить / списать баллы</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteParticipant('${p.id}', '${escapeHtml(p.name)}')">🗑 Удалить участника</button>
+            </div>` : '';
+
+          return `
+            <div class="lb-row ${rankClass} ${isMe ? 'is-me' : ''}">
+              <div class="lb-rank">${medal}</div>
+              <div class="lb-avatar">${escapeHtml(p.avatar)}</div>
+              <div class="lb-name">${escapeHtml(p.name)} ${isMe ? '<span style="color:var(--gold);font-size:0.78rem;">(вы)</span>' : ''}</div>
+              <div class="lb-points">${Number(p.points) || 0} б.</div>
+              ${adminRow}
+            </div>`;
+        }).join('');
+      }
+
+      const hBody = document.getElementById('history-tbody');
+      if (!state.history.length) {
+        hBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--cream-muted);">История пока пуста</td></tr>`;
+      } else {
+        hBody.innerHTML = state.history.map(h => `
+          <tr>
+            <td>${escapeHtml(h.participantName)}</td>
+            <td style="color:${h.delta >= 0 ? '#4cd19b' : '#ff6b81'};font-weight:600;">${h.delta >= 0 ? '+' : ''}${h.delta}</td>
+            <td>${escapeHtml(h.reason)}</td>
+            <td>${formatShortTime(h.timestamp)}</td>
+          </tr>`).join('');
+      }
+    }
+
+    function renderGifts() {
+      const grid = document.getElementById('gifts-grid');
+      if (!state.gifts.length) {
+        grid.innerHTML = `<div class="empty-state">Подарки ещё не добавлены</div>`;
+      } else {
+        grid.innerHTML = state.gifts.map(g => {
+          const soldOut = Number(g.quantity) <= 0;
+          const secretLabel = g.revealed ? '🔓 Открыто' : '🤫 Секрет';
+          const buyBtn = state.isAdmin
+            ? `<div style="display:flex;gap:6px;width:100%;">
+                <button class="btn btn-sm" style="flex:1;" onclick="editGift('${g.id}')">✏️ Ред.</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteGift('${g.id}')">🗑</button>
+              </div>`
+            : `<button class="btn ${soldOut ? '' : 'btn-gold'}" style="width:100%;" ${soldOut ? 'disabled' : ''} onclick="buyGift('${g.id}')">
+                ${soldOut ? 'Sold out' : `Купить за ${g.price} б.`}
+              </button>`;
+
+          return `
+            <div class="gift-card ${soldOut ? 'sold-out' : ''}">
+              <div class="gift-top">
+                <div class="gift-emoji">${g.revealed ? escapeHtml(g.emoji || '🎁') : '🎁'}</div>
+                <span class="gift-secret-tag">${secretLabel}</span>
+              </div>
+              <div class="gift-title">${escapeHtml(g.title)}</div>
+              <div class="gift-desc">${escapeHtml(g.description)}</div>
+              <div class="gift-meta">
+                <span class="gift-price">${g.price} баллов</span>
+                <span>Осталось: <strong>${g.quantity}</strong></span>
+              </div>
+              ${buyBtn}
+            </div>`;
+        }).join('');
+      }
+
+      document.getElementById('orders-title').textContent = state.isAdmin ? 'Все выкупленные подарки' : 'Мои покупки';
+      const oBody = document.getElementById('orders-tbody');
+      if (!state.orders.length) {
+        oBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--cream-muted);">Пока нет покупок</td></tr>`;
+      } else {
+        oBody.innerHTML = state.orders.map(o => `
+          <tr>
+            <td>${escapeHtml(o.participantName)}</td>
+            <td>${escapeHtml(o.giftTitle)}</td>
+            <td style="color:var(--gold);">${o.price} б.</td>
+            <td>${formatShortTime(o.timestamp)}</td>
+          </tr>`).join('');
+      }
+    }
+
+    /* ================= ДЕЙСТВИЯ ОРГАНИЗАТОРА ================= */
+    window.editSchedule = (id) => {
+      const ev = state.schedule.find(x => String(x.id) === String(id));
+      if (!ev) return;
+      document.getElementById('modal-sched-title').textContent = 'Редактировать активность';
+      document.getElementById('sched-id').value = ev.id;
+      document.getElementById('sched-time').value = ev.time;
+      document.getElementById('sched-title').value = ev.title;
+      document.getElementById('sched-desc').value = ev.description;
+      openModal('modal-schedule');
+    };
+
+    window.deleteSchedule = async (id) => {
+      if (!confirm('Удалить эту активность из расписания?')) return;
+      const res = await postAction({ action: 'deleteScheduleItem', id });
+      if (res.ok) { toast('Активность удалена', 'success'); fetchAllData(true); }
+      else toast(res.error || 'Ошибка', 'error');
+    };
+
+    window.moveSchedule = async (index, dir) => {
+      const arr = [...state.schedule];
+      const targetIdx = index + dir;
+      if (targetIdx < 0 || targetIdx >= arr.length) return;
+      [arr[index], arr[targetIdx]] = [arr[targetIdx], arr[index]];
+      const orderedIds = arr.map(x => x.id);
+      const res = await postAction({ action: 'reorderSchedule', orderedIds });
+      if (res.ok) { toast('Порядок обновлён', 'success'); fetchAllData(true); }
+      else toast(res.error || 'Ошибка', 'error');
+    };
+
+    window.openPointsModal = (id, name) => {
+      document.getElementById('pts-user-id').value = id;
+      document.getElementById('pts-user-name').textContent = name;
+      document.getElementById('pts-delta').value = '';
+      document.getElementById('pts-reason').value = '';
+      openModal('modal-points');
+    };
+
+    window.deleteParticipant = async (id, name) => {
+      if (!confirm(`Удалить участника «${name}»?`)) return;
+      const res = await postAction({ action: 'deleteParticipant', id });
+      if (res.ok) { toast('Участник удалён', 'success'); fetchAllData(true); }
+      else toast(res.error || 'Ошибка', 'error');
+    };
+
+    window.editGift = (id) => {
+      const g = state.gifts.find(x => String(x.id) === String(id));
+      if (!g) return;
+      document.getElementById('modal-gift-title').textContent = 'Редактировать подарок';
+      document.getElementById('gift-id').value = g.id;
+      document.getElementById('gift-title').value = g.title;
+      document.getElementById('gift-price').value = g.price;
+      document.getElementById('gift-qty').value = g.quantity;
+      document.getElementById('gift-emoji').value = g.emoji || '🎁';
+      document.getElementById('gift-desc').value = g.description;
+      openModal('modal-gift');
+    };
+
+    window.deleteGift = async (id) => {
+      if (!confirm('Удалить этот подарок?')) return;
+      const res = await postAction({ action: 'deleteGift', id });
+      if (res.ok) { toast('Подарок удалён', 'success'); fetchAllData(true); }
+      else toast(res.error || 'Ошибка', 'error');
+    };
+
+    window.buyGift = async (giftId) => {
+      if (!state.user) {
+        toast('Сначала войдите как участник!', 'error');
+        openModal('modal-user');
+        return;
+      }
+      const res = await postAction({ action: 'buyGift', participantId: state.user.id, giftId });
+      if (res.ok) {
+        toast(`🎉 Вы открыли подарок: ${res.gift.title}!`, 'success');
+        fetchAllData(true);
+      } else {
+        toast(res.error || 'Не удалось купить подарок', 'error');
+        fetchAllData(true);
+      }
+    };
+
+    /* ================= ОБРАБОТЧИКИ СОБЫТИЙ ================= */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    document.getElementById('btn-login-user').addEventListener('click', () => openModal('modal-user'));
+    document.getElementById('btn-login-admin').addEventListener('click', () => openModal('modal-admin'));
+    document.getElementById('btn-refresh').addEventListener('click', () => fetchAllData(false));
+
+    document.getElementById('btn-logout-admin').addEventListener('click', () => {
+      state.adminPin = '';
+      state.isAdmin = false;
+      localStorage.removeItem(STORAGE_ADMIN_KEY);
+      toast('Вы вышли из режима организатора');
+      fetchAllData(true);
+    });
+
+    document.getElementById('btn-submit-user').addEventListener('click', async () => {
+      const name = document.getElementById('input-user-name').value.trim();
+      if (!name) return toast('Введите ваше имя', 'error');
+      const res = await postAction({ action: 'registerParticipant', name, avatar: state.selectedAvatar });
+      if (res.ok) {
+        state.user = res.participant;
+        localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(state.user));
+        closeModal('modal-user');
+        toast(`Добро пожаловать, ${name}!`, 'success');
+        fetchAllData(true);
+      } else {
+        toast(res.error || 'Ошибка входа', 'error');
+      }
+    });
+
+    document.getElementById('btn-submit-admin').addEventListener('click', async () => {
+      const pin = document.getElementById('input-admin-pin').value.trim();
+      if (!pin) return toast('Введите пин-код', 'error');
+      const res = await postAction({ action: 'verifyPin', pin });
+      if (res.ok && res.valid) {
+        state.adminPin = pin;
+        state.isAdmin = true;
+        localStorage.setItem(STORAGE_ADMIN_KEY, pin);
+        closeModal('modal-admin');
+        toast('Режим организатора включён 👑', 'success');
+        fetchAllData(true);
+      } else {
+        toast('Неверный пин-код', 'error');
+      }
+    });
+
+    document.getElementById('btn-add-schedule').addEventListener('click', () => {
+      document.getElementById('modal-sched-title').textContent = 'Новая активность';
+      document.getElementById('sched-id').value = '';
+      document.getElementById('sched-time').value = '';
+      document.getElementById('sched-title').value = '';
+      document.getElementById('sched-desc').value = '';
+      openModal('modal-schedule');
+    });
+
+    document.getElementById('btn-save-schedule').addEventListener('click', async () => {
+      const payload = {
+        action: 'saveScheduleItem',
+        id: document.getElementById('sched-id').value || undefined,
+        time: document.getElementById('sched-time').value.trim(),
+        title: document.getElementById('sched-title').value.trim(),
+        description: document.getElementById('sched-desc').value.trim()
+      };
+      const res = await postAction(payload);
+      if (res.ok) {
+        closeModal('modal-schedule');
+        toast('Расписание сохранено', 'success');
+        fetchAllData(true);
+      } else toast(res.error || 'Ошибка', 'error');
+    });
+
+    document.getElementById('btn-save-points').addEventListener('click', async () => {
+      const payload = {
+        action: 'adjustPoints',
+        participantId: document.getElementById('pts-user-id').value,
+        delta: Number(document.getElementById('pts-delta').value),
+        reason: document.getElementById('pts-reason').value.trim()
+      };
+      if (!payload.reason) return toast('Обязательно укажите конкурс!', 'error');
+      const res = await postAction(payload);
+      if (res.ok) {
+        closeModal('modal-points');
+        toast('Баллы обновлены', 'success');
+        fetchAllData(true);
+      } else toast(res.error || 'Ошибка', 'error');
+    });
+
+    document.getElementById('btn-add-gift').addEventListener('click', () => {
+      document.getElementById('modal-gift-title').textContent = 'Новый подарок';
+      document.getElementById('gift-id').value = '';
+      document.getElementById('gift-title').value = '';
+      document.getElementById('gift-price').value = '';
+      document.getElementById('gift-qty').value = '1';
+      document.getElementById('gift-emoji').value = '🎁';
+      document.getElementById('gift-desc').value = '';
+      openModal('modal-gift');
+    });
+
+    document.getElementById('btn-save-gift').addEventListener('click', async () => {
+      const payload = {
+        action: 'saveGift',
+        id: document.getElementById('gift-id').value || undefined,
+        title: document.getElementById('gift-title').value.trim(),
+        price: Number(document.getElementById('gift-price').value),
+        quantity: Number(document.getElementById('gift-qty').value),
+        emoji: document.getElementById('gift-emoji').value.trim() || '🎁',
+        description: document.getElementById('gift-desc').value.trim()
+      };
+      const res = await postAction(payload);
+      if (res.ok) {
+        closeModal('modal-gift');
+        toast('Подарок сохранён', 'success');
+        fetchAllData(true);
+      } else toast(res.error || 'Ошибка', 'error');
+    });
+
+    /* ================= МУЗЫКАЛЬНЫЙ ПЛЕЕР ================= */
+    const audio = document.getElementById('bg-audio');
+    const drawer = document.getElementById('music-drawer');
+    document.getElementById('music-fab').addEventListener('click', () => drawer.classList.toggle('open'));
+
+    function renderPlaylist() {
+      const pl = document.getElementById('playlist');
+      pl.innerHTML = PLAYLIST.map((t, i) => `
+        <div class="pl-item ${i === state.currentTrack ? 'active' : ''}" onclick="selectTrack(${i}, true)">
+          <span>${t.cover} ${escapeHtml(t.title)}</span>
+          <span>${t.audioUrl ? '▶' : '⏳'}</span>
+        </div>`).join('');
+    }
+
+    function updatePlayerUI() {
+      const t = PLAYLIST[state.currentTrack];
+      document.getElementById('player-cover').textContent = t.cover;
+      document.getElementById('player-title').textContent = t.title;
+      document.getElementById('player-artist').textContent = t.artist;
+      document.getElementById('player-status').textContent = t.audioUrl ? '' : 'Трек скоро появится';
+      document.getElementById('btn-play').textContent = state.isPlaying ? '⏸ Pause' : '▶ Play';
+      renderPlaylist();
+    }
+
+    window.selectTrack = (idx, autoPlay = false) => {
+      state.currentTrack = (idx + PLAYLIST.length) % PLAYLIST.length;
+      const t = PLAYLIST[state.currentTrack];
+      if (!t.audioUrl) {
+        audio.pause();
+        state.isPlaying = false;
+        updatePlayerUI();
+        toast('Трек скоро появится — добавьте ссылку в audioUrl');
+        return;
+      }
+      audio.src = t.audioUrl;
+      if (autoPlay) {
+        audio.play().then(() => { state.isPlaying = true; updatePlayerUI(); })
+          .catch(() => { state.isPlaying = false; updatePlayerUI(); });
+      } else {
+        updatePlayerUI();
+      }
+    };
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      const t = PLAYLIST[state.currentTrack];
+      if (!t.audioUrl) return toast('Трек скоро появится — добавьте ссылку в audioUrl');
+      if (state.isPlaying) {
+        audio.pause();
+        state.isPlaying = false;
+      } else {
+        if (!audio.src) audio.src = t.audioUrl;
+        audio.play().catch(() => {});
+        state.isPlaying = true;
+      }
+      updatePlayerUI();
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => selectTrack(state.currentTrack - 1, state.isPlaying));
+    document.getElementById('btn-next').addEventListener('click', () => selectTrack(state.currentTrack + 1, state.isPlaying));
+    document.getElementById('vol-slider').addEventListener('input', e => audio.volume = Number(e.target.value));
+    audio.addEventListener('ended', () => selectTrack(state.currentTrack + 1, true));
+    audio.volume = 0.6;
+
+    /* ================= ТАЙМЕР ДО НОВОГО ГОДА 2027 ================= */
+    function updateCountdown() {
+      const target = new Date('00:00:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    /* ================= СНЕГ И ГИРЛЯНДА ================= */
+    function initGarland() {
+      const g = document.getElementById('garland');
+      const count = Math.ceil(window.innerWidth / 42);
+      g.innerHTML = Array.from({ length: count }, () => `<div class="bulb"></div>`).join('');
+    }
+
+    function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, flakes;
+      const resize = () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        flakes = Array.from({ length: Math.min(70, Math.floor(w / 18)) }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.4 + 0.8,
+          s: Math.random() * 0.8 + 0.35,
+          d: Math.random() * 0.6 - 0.3
+        }));
+      };
+      resize();
+      window.addEventListener('resize', resize);
+      (function loop() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255, 248, 240, 0.72)';
+        flakes.forEach(f => {
+          f.y += f.s;
+          f.x += f.d;
+          if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    /* ================= ЗАПУСК ================= */
+    (function init() {
+      // Сетка аватаров
+      const grid = document.getElementById('avatar-grid');
+      grid.innerHTML = AVATARS.map((av, i) => `
+        <button type="button" class="avatar-opt ${i === 0 ? 'selected' : ''}" data-av="${av}">${av}</button>
+      `).join('');
+      grid.querySelectorAll('.avatar-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          grid.querySelectorAll('.avatar-opt').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.selectedAvatar = btn.dataset.av;
+        });
+      });
+
+      initGarland();
+      initSnow();
+      updatePlayerUI();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      fetchAllData(true);
+      setInterval(() => fetchAllData(true), REFRESH_INTERVAL_MS);
+    })();
+  </script>
+</body>
+</html>
